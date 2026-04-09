@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Listado de Siniestros</title>
+    <style>
+        .sospechoso { color: red; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Sistema de Denuncias</h1>
+
+    <form method="GET">
+        <input type="text" name="cliente" placeholder="Nombre cliente" value="{{ request.GET.cliente }}">
+        <input type="text" name="poliza" placeholder="N° Póliza" value="{{ request.GET.poliza }}">
+        <label><input type="checkbox" name="sospechoso" {% if request.GET.sospechoso %}checked{% endif %}> Solo sospechosos</label>
+        <button type="submit">Filtrar</button>
+        <a href="/">Limpiar</a>
+    </form>
+
+    <hr>
+
+    <a href="{% url 'crear_siniestro' %}" style="display: inline-block; padding: 10px 20px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; margin-bottom: 20px;">
+    + Registrar Nueva Denuncia
+    </a>
+
+<table>
+    <tr>
+        <th>N° Siniestro</th>
+        <th>Fecha</th>
+        <th>Cliente</th>
+        <th>Póliza</th>
+        <th>Monto</th>
+        <th>Acciones</th> </tr>
+    {% for s in siniestros %}
+    <tr class="{% if s.sospechoso %}sospechoso{% endif %}">
+        <td>{{ s.numero_siniestro }}</td>
+        <td>{{ s.fecha_siniestro }}</td>
+        <td>{{ s.cliente.nombre }}</td>
+        <td>{{ s.vehiculo.numero_poliza }}</td>
+        <td>${{ s.monto_estimado }}</td>
+        
+        <td>
+            <a href="{% url 'editar_siniestro' s.id %}" style="color: blue; text-decoration: underline;">
+                Modificar
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>

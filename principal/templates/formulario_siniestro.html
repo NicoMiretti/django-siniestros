@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ titulo }}</title></head>
+<body>
+    <h1>{{ titulo }}</h1>
+    <form method="POST">
+        {% csrf_token %} {{ form.as_p }} <button type="submit">Guardar Datos</button>
+    </form>
+    <br>
+    <a href="{% url 'lista_siniestros' %}">Cancelar y Volver</a>
+</body>
+</html>
