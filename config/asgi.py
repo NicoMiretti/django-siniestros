@@ -11,6 +11,8 @@ import os
 
 from django.core.asgi import get_asgi_application
 
+# Carga la configuracion principal antes de exponer la app ASGI.
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 
+# `application` es el objeto que usan servidores ASGI para levantar Django.
 application = get_asgi_application()

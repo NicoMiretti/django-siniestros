@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
+# BASE_DIR apunta a la carpeta raiz del proyecto y sirve para construir rutas.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -31,16 +32,19 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    # Apps base que trae Django para admin, sesiones, autenticacion y archivos estaticos.
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # App propia donde vive la logica del sistema de siniestros.
     'principal',
 ]
 
 MIDDLEWARE = [
+    # Cadena de middlewares que procesan cada request y response.
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -55,10 +59,13 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        # Si hubiera templates globales del proyecto se agregarian aca.
         'DIRS': [],
+        # Permite que Django busque templates dentro de cada app, por ejemplo principal/templates.
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
+                # Variables globales disponibles en todos los templates.
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
@@ -75,7 +82,9 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 DATABASES = {
     'default': {
+        # Base de datos liviana basada en un archivo local.
         'ENGINE': 'django.db.backends.sqlite3',
+        # El archivo db.sqlite3 queda en la raiz del proyecto.
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }

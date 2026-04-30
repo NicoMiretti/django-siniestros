@@ -2,11 +2,14 @@
 <html>
 <head><title>{{ titulo }}</title></head>
 <body>
+    <!-- El mismo template sirve tanto para alta como para edicion. -->
     <h1>{{ titulo }}</h1>
     <form method="POST">
+        <!-- CSRF protege contra envios maliciosos desde otros sitios. -->
         {% csrf_token %} {{ form.as_p }} <button type="submit">Guardar Datos</button>
     </form>
     <br>
+    <!-- Enlace para volver al listado sin guardar cambios. -->
     <a href="{% url 'lista_siniestros' %}">Cancelar y Volver</a>
 </body>
 </html>

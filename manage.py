@@ -6,8 +6,10 @@ import sys
 
 def main():
     """Run administrative tasks."""
+    # Le indica a Django en que archivo estan las configuraciones principales.
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
     try:
+        # Importa el ejecutor de comandos como runserver, migrate o createsuperuser.
         from django.core.management import execute_from_command_line
     except ImportError as exc:
         raise ImportError(
@@ -15,8 +17,10 @@ def main():
             "available on your PYTHONPATH environment variable? Did you "
             "forget to activate a virtual environment?"
         ) from exc
+    # Ejecuta el comando recibido por consola.
     execute_from_command_line(sys.argv)
 
 
 if __name__ == '__main__':
+    # Punto de entrada cuando se corre `python manage.py ...`.
     main()

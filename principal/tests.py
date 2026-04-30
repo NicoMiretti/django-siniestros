@@ -1,3 +1,4 @@
 from django.test import TestCase
 
-# Create your tests here.
+# Este archivo queda reservado para pruebas automaticas de la app principal.
+# Todavia no hay tests implementados en el proyecto.

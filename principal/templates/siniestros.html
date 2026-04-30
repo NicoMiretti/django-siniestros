@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <!-- Titulo que se ve en la pestana del navegador. -->
     <title>Listado de Siniestros</title>
     <style>
+        /* Si un siniestro es sospechoso, la fila se resalta en rojo. */
         .sospechoso { color: red; font-weight: bold; }
         table { width: 100%; border-collapse: collapse; }
         th, td { border: 1px solid #ddd; padding: 8px; }
@@ -11,6 +13,7 @@
 <body>
     <h1>Sistema de Denuncias</h1>
 
+    <!-- Formulario de filtros; envia datos por query string para refinar la lista. -->
     <form method="GET">
         <input type="text" name="cliente" placeholder="Nombre cliente" value="{{ request.GET.cliente }}">
         <input type="text" name="poliza" placeholder="N° Póliza" value="{{ request.GET.poliza }}">
@@ -21,11 +24,13 @@
 
     <hr>
 
+    <!-- Boton que lleva al formulario de alta. -->
     <a href="{% url 'crear_siniestro' %}" style="display: inline-block; padding: 10px 20px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; margin-bottom: 20px;">
     + Registrar Nueva Denuncia
     </a>
 
 <table>
+    <!-- Encabezados de la tabla. -->
     <tr>
         <th>N° Siniestro</th>
         <th>Fecha</th>
@@ -33,8 +38,10 @@
         <th>Póliza</th>
         <th>Monto</th>
         <th>Acciones</th> </tr>
+    <!-- Recorre todos los siniestros enviados desde la vista. -->
     {% for s in siniestros %}
     <tr class="{% if s.sospechoso %}sospechoso{% endif %}">
+        <!-- Se muestran datos directos del siniestro y datos relacionados del cliente y vehiculo. -->
         <td>{{ s.numero_siniestro }}</td>
         <td>{{ s.fecha_siniestro }}</td>
         <td>{{ s.cliente.nombre }}</td>
@@ -42,6 +49,7 @@
         <td>${{ s.monto_estimado }}</td>
         
         <td>
+            <!-- Link a la pantalla de edicion del registro actual. -->
             <a href="{% url 'editar_siniestro' s.id %}" style="color: blue; text-decoration: underline;">
                 Modificar
             </a>

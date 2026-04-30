@@ -19,9 +19,15 @@ from django.urls import path
 from principal import views
 from principal.views import home, lista_siniestros, crear_siniestro, editar_siniestro
 
+# Este archivo define las rutas principales del proyecto.
+# Cada path conecta una URL con una vista de la app principal.
 urlpatterns = [
+    # Panel de administracion de Django.
     path('admin/', admin.site.urls),
+    # Pagina inicial: muestra el listado de siniestros y sus filtros.
     path('', lista_siniestros, name='lista_siniestros'),
+    # Formulario para crear una nueva denuncia.
     path('nuevo/', views.crear_siniestro, name='crear_siniestro'),
+    # Formulario para editar un siniestro existente segun su id.
     path('editar/<int:id>/', views.editar_siniestro, name='editar_siniestro'),
 ]
